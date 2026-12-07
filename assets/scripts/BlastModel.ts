@@ -4,6 +4,7 @@ export type TileValue = TileColor | SuperTile;
 export type Grid = (TileValue | null)[][];
 export type Cell = [number, number];
 
+export const SUPER_TILE_POOL: readonly SuperTile[] = ['row', 'row', 'row', 'col', 'col', 'col', 'area', 'area', 'area', 'all'];
 export const SUPER_TYPES: readonly SuperTile[] = ['row', 'col', 'area', 'all'];
 const COLORS: readonly TileColor[] = [0, 1, 2, 3, 4];
 const BOARD_ROWS = 9;
@@ -253,7 +254,7 @@ export default class BlastModel {
         if (group.length <= SUPER_THRESHOLD)
             return this.burn(group);
 
-        const kind = SUPER_TYPES[Math.floor(this.random() * SUPER_TYPES.length)];
+        const kind = SUPER_TILE_POOL[Math.floor(this.random() * SUPER_TILE_POOL.length)];
         return this.burn(group, { row, col, kind });
     }
 
