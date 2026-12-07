@@ -1,0 +1,9 @@
+{
+  "platform": "web-mobile",
+  "title": "TapBlastClap",
+  "debug": false,
+  "sourceMaps": false,
+  "webOrientation": "auto",
+  "startScene": "efa718e9-ae5c-4201-b969-f7c335715e82",
+  "excludedModules": ["Physics", "Collider", "3D Physics/cannon.js", "3D Physics/Builtin", "3D Physics Framework"]
+}
